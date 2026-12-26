@@ -1,0 +1,1523 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SIPETRA LANGKA — Permohonan Foto Koleksi Ruang Langka | DPAD DIY</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Playfair Display, Cinzel & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        diy: {
+                            green: '#1B4332',
+                            dark: '#0F2E22',
+                            light: '#2D6A4F',
+                            cream: '#F8F5EE',
+                            sand: '#EFE9DC',
+                            gold: '#C8A24A',
+                            goldlight: '#D4AF37',
+                            ink: '#1E2421'
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'Georgia', 'serif'],
+                        display: ['"Cinzel"', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif']
+                    },
+                    boxShadow: {
+                        'elegant': '0 10px 30px -10px rgba(15, 46, 34, 0.12)',
+                        'gold': '0 4px 20px rgba(200, 162, 74, 0.25)'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Nuansa tekstur halus manuskrip kuno & ornamen */
+        .bg-manuscript-pattern {
+            background-color: #F8F5EE;
+            background-image: radial-gradient(rgba(27, 67, 50, 0.04) 1px, transparent 1px),
+                              radial-gradient(rgba(200, 162, 74, 0.05) 1px, #F8F5EE 1px);
+            background-size: 32px 32px;
+            background-position: 0 0, 16px 16px;
+        }
+        .gold-border-ornament {
+            position: relative;
+        }
+        .gold-border-ornament::before {
+            content: '';
+            position: absolute;
+            inset: 6px;
+            border: 1px solid rgba(200, 162, 74, 0.45);
+            border-radius: 0.75rem;
+            pointer-events: none;
+        }
+        .hero-overlay {
+            background: linear-gradient(135deg, rgba(15, 46, 34, 0.94) 0%, rgba(27, 67, 50, 0.88) 55%, rgba(15, 46, 34, 0.96) 100%);
+        }
+        .fade-in-view {
+            animation: fadeIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* Print Styles */
+        @media print {
+            body * { visibility: hidden; }
+            #print-area, #print-area * { visibility: visible; }
+            #print-area {
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 100%;
+                background: #fff !important;
+                color: #000 !important;
+                padding: 20px;
+                box-shadow: none !important;
+                border: none !important;
+            }
+            .no-print { display: none !important; }
+        }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: #F8F5EE; }
+        ::-webkit-scrollbar-thumb { background: #C8A24A; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #1B4332; }
+    </style>
+</head>
+<body class="font-sans text-diy-ink bg-manuscript-pattern antialiased flex flex-col min-h-screen">
+
+    <!-- ==================== HEADER / NAVIGASI ==================== -->
+    <header class="sticky top-0 z-40 bg-diy-dark/95 backdrop-blur-md border-b border-diy-gold/30 shadow-lg no-print">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo Placeholder Pemda DIY & Identitas -->
+                <a href="#beranda" onclick="navigateTo('beranda')" class="flex items-center gap-3.5 group focus:outline-none">
+                    <div id="header-logo-container" class="w-12 h-14 rounded-lg border-2 border-dashed border-diy-gold/70 bg-diy-green/60 flex flex-col items-center justify-center text-center p-1 shrink-0 transition-transform group-hover:scale-105 overflow-hidden" title="Ganti LOGO_PEMDA_URL pada API_CONFIG">
+                        <span class="text-[8px] leading-tight font-semibold text-diy-gold uppercase tracking-wider">Logo Pemda DIY</span>
+                        <span class="text-[7px] text-white/70">PNG/SVG</span>
+                    </div>
+                    <div class="leading-tight">
+                        <p class="text-[10px] sm:text-xs font-medium text-diy-gold uppercase tracking-[0.12em]">Pemerintah Daerah Daerah Istimewa Yogyakarta</p>
+                        <h1 class="text-sm sm:text-base font-serif font-bold text-white tracking-wide">Balai Layanan Perpustakaan DPAD DIY</h1>
+                    </div>
+                </a>
+
+                <!-- Desktop Menu -->
+                <nav class="hidden lg:flex items-center gap-1">
+                    <button onclick="navigateTo('beranda')" data-nav="beranda" class="nav-btn px-3 py-2 rounded-lg text-sm font-medium text-white/90 hover:text-diy-gold hover:bg-white/5 transition">Beranda</button>
+                    <button onclick="navigateTo('informasi')" data-nav="informasi" class="nav-btn px-3 py-2 rounded-lg text-sm font-medium text-white/90 hover:text-diy-gold hover:bg-white/5 transition">Informasi Layanan</button>
+                    <button onclick="navigateTo('prosedur')" data-nav="prosedur" class="nav-btn px-3 py-2 rounded-lg text-sm font-medium text-white/90 hover:text-diy-gold hover:bg-white/5 transition">Prosedur</button>
+                    <button onclick="navigateTo('permohonan')" data-nav="permohonan" class="nav-btn px-3 py-2 rounded-lg text-sm font-medium text-white/90 hover:text-diy-gold hover:bg-white/5 transition">Ajukan Permohonan</button>
+                    <button onclick="navigateTo('status')" data-nav="status" class="nav-btn px-3 py-2 rounded-lg text-sm font-medium text-white/90 hover:text-diy-gold hover:bg-white/5 transition">Cek Status</button>
+                    <div class="h-6 w-px bg-diy-gold/30 mx-2"></div>
+                    <button onclick="navigateTo('admin')" data-nav="admin" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold bg-diy-gold text-diy-dark hover:bg-diy-goldlight shadow-gold transition transform hover:-translate-y-0.5">
+                        <i data-lucide="shield-check" class="w-4 h-4"></i>
+                        <span id="header-admin-label">Login Admin</span>
+                    </button>
+                </nav>
+
+                <!-- Mobile Hamburger -->
+                <button id="mobile-menu-btn" onclick="toggleMobileMenu()" class="lg:hidden p-2 rounded-lg text-diy-gold hover:bg-white/10 transition" aria-label="Buka Menu">
+                    <i data-lucide="menu" class="w-6 h-6"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Dropdown -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-diy-dark border-t border-diy-gold/20 px-4 pt-2 pb-4 space-y-1">
+            <button onclick="navigateTo('beranda')" class="w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium text-white hover:bg-diy-green hover:text-diy-gold transition">Beranda</button>
+            <button onclick="navigateTo('informasi')" class="w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium text-white hover:bg-diy-green hover:text-diy-gold transition">Informasi Layanan</button>
+            <button onclick="navigateTo('prosedur')" class="w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium text-white hover:bg-diy-green hover:text-diy-gold transition">Prosedur</button>
+            <button onclick="navigateTo('permohonan')" class="w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium text-white hover:bg-diy-green hover:text-diy-gold transition">Ajukan Permohonan</button>
+            <button onclick="navigateTo('status')" class="w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium text-white hover:bg-diy-green hover:text-diy-gold transition">Cek Status</button>
+            <button onclick="navigateTo('admin')" class="w-full mt-2 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg text-sm font-semibold bg-diy-gold text-diy-dark">
+                <i data-lucide="shield-check" class="w-4 h-4"></i> Login Admin
+            </button>
+        </div>
+    </header>
+
+    <!-- ==================== KONTEN UTAMA (SPA VIEWS) ==================== -->
+    <main class="flex-grow no-print">
+
+        <!-- 1. VIEW: BERANDA -->
+        <section id="view-beranda" class="spa-view fade-in-view">
+            <!-- Hero Section -->
+            <div class="relative overflow-hidden bg-diy-dark text-white">
+                <!-- Dekorasi pola garis manuskrip halus di background -->
+                <div class="absolute inset-0 opacity-15" style="background-image: repeating-linear-gradient(45deg, #C8A24A 0, #C8A24A 1px, transparent 0, transparent 50%); background-size: 28px 28px;"></div>
+                <div class="hero-overlay relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-28">
+                    <div class="max-w-3xl">
+                        <!-- Badge Akronim -->
+                        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-diy-gold/15 border border-diy-gold/50 text-diy-gold text-xs sm:text-sm font-semibold tracking-wider uppercase mb-6">
+                            <i data-lucide="scroll-text" class="w-4 h-4"></i>
+                            SIPETRA LANGKA — Grhatama Pustaka
+                        </div>
+
+                        <h2 class="font-display text-3xl sm:text-5xl lg:text-6xl font-bold leading-tight text-white mb-6 tracking-wide">
+                            Permohonan Foto <span class="text-diy-gold">Koleksi Langka</span>
+                        </h2>
+
+                        <p class="text-base sm:text-lg text-diy-sand/90 leading-relaxed mb-10 max-w-2xl">
+                            Fasilitas layanan permohonan reproduksi foto koleksi langka untuk mendukung kebutuhan penelitian, pendidikan, dokumentasi, dan pelestarian warisan budaya.
+                        </p>
+
+                        <div class="flex flex-col sm:flex-row gap-4">
+                            <button onclick="navigateTo('permohonan')" class="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-xl bg-diy-gold text-diy-dark font-bold text-sm sm:text-base hover:bg-diy-goldlight shadow-gold transition transform hover:-translate-y-0.5">
+                                <i data-lucide="file-plus-2" class="w-5 h-5"></i>
+                                Ajukan Permohonan
+                            </button>
+                            <button onclick="navigateTo('prosedur')" class="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-xl bg-white/10 border border-diy-gold/50 text-white font-semibold text-sm sm:text-base hover:bg-white/20 backdrop-blur-sm transition">
+                                <i data-lucide="book-open-check" class="w-5 h-5 text-diy-gold"></i>
+                                Pelajari Prosedur
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Highlight Cards di Bawah Hero -->
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-14 pt-10 border-t border-diy-gold/25">
+                        <div class="bg-white/5 backdrop-blur-sm border border-white/10 rounded-xl p-5 flex items-start gap-4">
+                            <div class="p-3 rounded-lg bg-diy-gold/20 text-diy-gold shrink-0"><i data-lucide="library" class="w-6 h-6"></i></div>
+                            <div>
+                                <p class="text-2xl font-serif font-bold text-white">± 13.000</p>
+                                <p class="text-xs text-diy-sand/80">Eksemplar Koleksi Langka &amp; Naskah Kuno</p>
+                            </div>
+                        </div>
+                        <div class="bg-white/5 backdrop-blur-sm border border-white/10 rounded-xl p-5 flex items-start gap-4">
+                            <div class="p-3 rounded-lg bg-diy-gold/20 text-diy-gold shrink-0"><i data-lucide="languages" class="w-6 h-6"></i></div>
+                            <div>
+                                <p class="text-2xl font-serif font-bold text-white">7 Bahasa</p>
+                                <p class="text-xs text-diy-sand/80">Jawa, Belanda, Indonesia, Prancis, Jerman, Arab &amp; Inggris</p>
+                            </div>
+                        </div>
+                        <div class="bg-white/5 backdrop-blur-sm border border-white/10 rounded-xl p-5 flex items-start gap-4">
+                            <div class="p-3 rounded-lg bg-diy-gold/20 text-diy-gold shrink-0"><i data-lucide="pen-tool" class="w-6 h-6"></i></div>
+                            <div>
+                                <p class="text-2xl font-serif font-bold text-white">3 Aksara</p>
+                                <p class="text-xs text-diy-sand/80">Koleksi tertulis dalam Aksara Jawa, Latin, dan Arab</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Akses Layanan -->
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+                <div class="text-center max-w-2xl mx-auto mb-12">
+                    <p class="text-xs font-bold uppercase tracking-[0.2em] text-diy-gold mb-2">Layanan Digital Terpadu</p>
+                    <h3 class="font-serif text-2xl sm:text-3xl font-bold text-diy-green">Akses Cepat Layanan SIPETRA LANGKA</h3>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div onclick="navigateTo('informasi')" class="cursor-pointer bg-white rounded-2xl p-7 shadow-elegant border border-diy-sand hover:border-diy-gold transition group">
+                        <div class="w-12 h-12 rounded-xl bg-diy-cream text-diy-green flex items-center justify-center mb-5 group-hover:bg-diy-green group-hover:text-diy-gold transition">
+                            <i data-lucide="landmark" class="w-6 h-6"></i>
+                        </div>
+                        <h4 class="font-serif text-xl font-bold text-diy-dark mb-2">Profil &amp; Ketentuan</h4>
+                        <p class="text-sm text-gray-600 leading-relaxed mb-4">Kenali fasilitas Ruang Koleksi Langka Lantai 2 Grhatama Pustaka beserta tata tertib pelestarian koleksi.</p>
+                        <span class="inline-flex items-center gap-1.5 text-sm font-semibold text-diy-green group-hover:text-diy-gold">Selengkapnya <i data-lucide="arrow-right" class="w-4 h-4"></i></span>
+                    </div>
+                    <div onclick="navigateTo('permohonan')" class="cursor-pointer bg-white rounded-2xl p-7 shadow-elegant border border-diy-sand hover:border-diy-gold transition group">
+                        <div class="w-12 h-12 rounded-xl bg-diy-cream text-diy-green flex items-center justify-center mb-5 group-hover:bg-diy-green group-hover:text-diy-gold transition">
+                            <i data-lucide="camera" class="w-6 h-6"></i>
+                        </div>
+                        <h4 class="font-serif text-xl font-bold text-diy-dark mb-2">Formulir Permohonan</h4>
+                        <p class="text-sm text-gray-600 leading-relaxed mb-4">Ajukan izin reproduksi foto koleksi langka secara daring dengan unggah surat pengantar &amp; identitas.</p>
+                        <span class="inline-flex items-center gap-1.5 text-sm font-semibold text-diy-green group-hover:text-diy-gold">Isi Formulir <i data-lucide="arrow-right" class="w-4 h-4"></i></span>
+                    </div>
+                    <div onclick="navigateTo('status')" class="cursor-pointer bg-white rounded-2xl p-7 shadow-elegant border border-diy-sand hover:border-diy-gold transition group">
+                        <div class="w-12 h-12 rounded-xl bg-diy-cream text-diy-green flex items-center justify-center mb-5 group-hover:bg-diy-green group-hover:text-diy-gold transition">
+                            <i data-lucide="search-check" class="w-6 h-6"></i>
+                        </div>
+                        <h4 class="font-serif text-xl font-bold text-diy-dark mb-2">Lacak Status Pengajuan</h4>
+                        <p class="text-sm text-gray-600 leading-relaxed mb-4">Pantau progres verifikasi permohonan Anda secara real-time menggunakan Nomor Registrasi resmi.</p>
+                        <span class="inline-flex items-center gap-1.5 text-sm font-semibold text-diy-green group-hover:text-diy-gold">Cek Status <i data-lucide="arrow-right" class="w-4 h-4"></i></span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. VIEW: INFORMASI LAYANAN -->
+        <section id="view-informasi" class="spa-view hidden fade-in-view">
+            <div class="bg-diy-dark text-white py-14 border-b border-diy-gold/30">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <p class="text-xs font-bold uppercase tracking-[0.2em] text-diy-gold mb-2">Profil &amp; Koleksi</p>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold">Mengenal Ruang Koleksi Langka Grhatama Pustaka</h2>
+                </div>
+            </div>
+
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 space-y-14">
+                <!-- Profil Deskripsi + Kartu Info -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                    <div class="lg:col-span-6 bg-white rounded-2xl p-8 shadow-elegant border border-diy-sand gold-border-ornament">
+                        <div class="p-2">
+                            <h3 class="font-serif text-2xl font-bold text-diy-green mb-4">Warisan Intelektual &amp; Budaya</h3>
+                            <p class="text-gray-700 leading-relaxed mb-4">
+                                <strong>Ruang Koleksi Langka</strong> Balai Layanan Perpustakaan Dinas Perpustakaan dan Arsip Daerah (DPAD) DIY merupakan pusat pelestarian dan layanan rujukan naskah kuno, buku terbitan lama, serta dokumen sejarah bernilai tinggi bagi Daerah Istimewa Yogyakarta dan Nusantara.
+                            </p>
+                            <p class="text-gray-700 leading-relaxed">
+                                Melalui sistem <strong>SIPETRA LANGKA</strong>, pemustaka, akademisi, dan peneliti dapat mengajukan permohonan reproduksi foto koleksi secara tertib, terdokumentasi, dan tetap mengutamakan keselamatan fisik koleksi asli sesuai kaidah konservasi perpustakaan.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Kartu Informasi Koleksi -->
+                    <div class="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div class="bg-white rounded-xl p-5 shadow-elegant border-l-4 border-diy-gold">
+                            <div class="flex items-center gap-2 text-diy-green font-bold text-sm mb-1"><i data-lucide="map-pin" class="w-4 h-4 text-diy-gold"></i> Lokasi</div>
+                            <p class="text-sm text-gray-700">Lantai 2 Gedung Grhatama Pustaka</p>
+                        </div>
+                        <div class="bg-white rounded-xl p-5 shadow-elegant border-l-4 border-diy-gold">
+                            <div class="flex items-center gap-2 text-diy-green font-bold text-sm mb-1"><i data-lucide="book-marked" class="w-4 h-4 text-diy-gold"></i> Jumlah Koleksi</div>
+                            <p class="text-sm text-gray-700">Sekitar <strong>13.000 eksemplar</strong></p>
+                        </div>
+                        <div class="sm:col-span-2 bg-white rounded-xl p-5 shadow-elegant border-l-4 border-diy-green">
+                            <div class="flex items-center gap-2 text-diy-green font-bold text-sm mb-1"><i data-lucide="navigation" class="w-4 h-4 text-diy-gold"></i> Alamat Lengkap</div>
+                            <p class="text-sm text-gray-700">Jalan Raya Janti, Wonocatur, Banguntapan, Bantul, Daerah Istimewa Yogyakarta 55198</p>
+                        </div>
+                        <div class="bg-white rounded-xl p-5 shadow-elegant border-l-4 border-diy-green">
+                            <div class="flex items-center gap-2 text-diy-green font-bold text-sm mb-1"><i data-lucide="globe" class="w-4 h-4 text-diy-gold"></i> Bahasa Koleksi</div>
+                            <p class="text-sm text-gray-700">Jawa, Belanda, Indonesia, Prancis, Jerman, Arab, dan Inggris</p>
+                        </div>
+                        <div class="bg-white rounded-xl p-5 shadow-elegant border-l-4 border-diy-green">
+                            <div class="flex items-center gap-2 text-diy-green font-bold text-sm mb-1"><i data-lucide="feather" class="w-4 h-4 text-diy-gold"></i> Aksara</div>
+                            <p class="text-sm text-gray-700">Jawa, Latin, dan Arab</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Ketentuan Layanan -->
+                <div class="bg-diy-green text-white rounded-2xl p-8 sm:p-10 shadow-elegant relative overflow-hidden">
+                    <div class="relative z-10">
+                        <h3 class="font-serif text-2xl font-bold text-diy-gold mb-6 flex items-center gap-3">
+                            <i data-lucide="shield-alert" class="w-6 h-6"></i>
+                            Ketentuan Layanan Ruang Koleksi Langka
+                        </h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                            <div class="bg-white/10 rounded-xl p-5 border border-white/10">
+                                <span class="text-diy-gold font-display font-bold text-lg">01</span>
+                                <h4 class="font-bold text-white mt-1 mb-1">Akses Tertutup (Closed Access)</h4>
+                                <p class="text-sm text-diy-sand/85">Koleksi diambilkan oleh petugas khusus untuk menjaga keamanan dan tata letak penyimpanan.</p>
+                            </div>
+                            <div class="bg-white/10 rounded-xl p-5 border border-white/10">
+                                <span class="text-diy-gold font-display font-bold text-lg">02</span>
+                                <h4 class="font-bold text-white mt-1 mb-1">Baca di Ruang Baca</h4>
+                                <p class="text-sm text-diy-sand/85">Seluruh koleksi langka hanya boleh dibaca dan dikaji di ruang baca yang telah disediakan.</p>
+                            </div>
+                            <div class="bg-white/10 rounded-xl p-5 border border-white/10">
+                                <span class="text-diy-gold font-display font-bold text-lg">03</span>
+                                <h4 class="font-bold text-white mt-1 mb-1">Kehati-hatian Koleksi Asli</h4>
+                                <p class="text-sm text-diy-sand/85">Pemustaka wajib memperlakukan koleksi dengan hati-hati tanpa menekuk, mencoret, atau menggunakan flash.</p>
+                            </div>
+                            <div class="bg-white/10 rounded-xl p-5 border border-white/10">
+                                <span class="text-diy-gold font-display font-bold text-lg">04</span>
+                                <h4 class="font-bold text-white mt-1 mb-1">Prosedur Izin Petugas</h4>
+                                <p class="text-sm text-diy-sand/85">Pengambilan foto atau reproduksi wajib memperoleh persetujuan tertulis melalui SIPETRA LANGKA.</p>
+                            </div>
+                            <div class="bg-white/10 rounded-xl p-5 border border-white/10 md:col-span-2">
+                                <span class="text-diy-gold font-display font-bold text-lg">05</span>
+                                <h4 class="font-bold text-white mt-1 mb-1">Hak Cipta &amp; Atribusi Sumber</h4>
+                                <p class="text-sm text-diy-sand/85">Setiap penggunaan hasil foto untuk karya tulis, pameran, atau publikasi wajib mencantumkan sumber resmi: <em>“Koleksi Ruang Langka Grhatama Pustaka, Balai Layanan Perpustakaan DPAD DIY”</em>.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Galeri Visual Koleksi Langka -->
+                <div>
+                    <div class="text-center max-w-2xl mx-auto mb-8">
+                        <p class="text-xs font-bold uppercase tracking-[0.2em] text-diy-gold mb-1">Khazanah Budaya</p>
+                        <h3 class="font-serif text-2xl sm:text-3xl font-bold text-diy-green">Galeri Tema Koleksi Langka</h3>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                        <div class="bg-white rounded-2xl overflow-hidden shadow-elegant border border-diy-sand group">
+                            <div class="h-44 bg-gradient-to-br from-[#2B2118] to-[#5C432C] flex flex-col items-center justify-center p-6 text-center relative">
+                                <i data-lucide="scroll" class="w-12 h-12 text-diy-gold mb-2 group-hover:scale-110 transition"></i>
+                                <span class="text-[11px] font-display tracking-widest text-diy-sand/80 uppercase">Manuskrip</span>
+                            </div>
+                            <div class="p-5">
+                                <h4 class="font-serif font-bold text-diy-dark text-lg mb-1">Naskah Kuno Jawa</h4>
+                                <p class="text-xs text-gray-600">Babad, serat, primbon, dan sastra klasik beraksara Jawa &amp; Carakan.</p>
+                            </div>
+                        </div>
+                        <div class="bg-white rounded-2xl overflow-hidden shadow-elegant border border-diy-sand group">
+                            <div class="h-44 bg-gradient-to-br from-[#1B4332] to-[#0F2E22] flex flex-col items-center justify-center p-6 text-center relative">
+                                <i data-lucide="book-open" class="w-12 h-12 text-diy-gold mb-2 group-hover:scale-110 transition"></i>
+                                <span class="text-[11px] font-display tracking-widest text-diy-sand/80 uppercase">Terbitan Lama</span>
+                            </div>
+                            <div class="p-5">
+                                <h4 class="font-serif font-bold text-diy-dark text-lg mb-1">Buku Langka Kolonial</h4>
+                                <p class="text-xs text-gray-600">Literatur sejarah, etnografi, dan hukum berbahasa Belanda, Prancis &amp; Jerman.</p>
+                            </div>
+                        </div>
+                        <div class="bg-white rounded-2xl overflow-hidden shadow-elegant border border-diy-sand group">
+                            <div class="h-44 bg-gradient-to-br from-[#1E3A2F] to-[#3B5249] flex flex-col items-center justify-center p-6 text-center relative">
+                                <i data-lucide="feather" class="w-12 h-12 text-diy-gold mb-2 group-hover:scale-110 transition"></i>
+                                <span class="text-[11px] font-display tracking-widest text-diy-sand/80 uppercase">Aksara Arab</span>
+                            </div>
+                            <div class="p-5">
+                                <h4 class="font-serif font-bold text-diy-dark text-lg mb-1">Manuskrip Arab &amp; Pegon</h4>
+                                <p class="text-xs text-gray-600">Karya keagamaan, fikih, tasawuf, dan catatan sejarah beraksara Arab/Pegon.</p>
+                            </div>
+                        </div>
+                        <div class="bg-white rounded-2xl overflow-hidden shadow-elegant border border-diy-sand group">
+                            <div class="h-44 bg-gradient-to-br from-[#4A3B2C] to-[#2C2218] flex flex-col items-center justify-center p-6 text-center relative">
+                                <i data-lucide="newspaper" class="w-12 h-12 text-diy-gold mb-2 group-hover:scale-110 transition"></i>
+                                <span class="text-[11px] font-display tracking-widest text-diy-sand/80 uppercase">Dokumentasi</span>
+                            </div>
+                            <div class="p-5">
+                                <h4 class="font-serif font-bold text-diy-dark text-lg mb-1">Arsip &amp; Surat Kabar</h4>
+                                <p class="text-xs text-gray-600">Koleksi majalah, surat kabar lama, dan rekaman peristiwa sejarah.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. VIEW: PROSEDUR (8 LANGKAH) -->
+        <section id="view-prosedur" class="spa-view hidden fade-in-view">
+            <div class="bg-diy-dark text-white py-14 border-b border-diy-gold/30">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <p class="text-xs font-bold uppercase tracking-[0.2em] text-diy-gold mb-2">Alur Layanan</p>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold">Prosedur Permohonan Foto Koleksi Langka</h2>
+                </div>
+            </div>
+
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+                <div class="relative">
+                    <!-- Garis vertikal timeline -->
+                    <div class="hidden md:block absolute left-1/2 top-0 bottom-0 w-0.5 bg-diy-gold/40 -translate-x-1/2"></div>
+
+                    <div id="procedure-steps" class="space-y-8">
+                        <!-- Diisi oleh JavaScript untuk kode yang rapi & terstruktur -->
+                    </div>
+                </div>
+
+                <div class="mt-14 text-center bg-white rounded-2xl p-8 shadow-elegant border border-diy-gold/40">
+                    <h3 class="font-serif text-xl font-bold text-diy-green mb-2">Sudah Siap Mengajukan Permohonan?</h3>
+                    <p class="text-sm text-gray-600 mb-6">Pastikan Anda telah menyiapkan dokumen pendukung dalam format PDF/JPG sebelum mengisi formulir.</p>
+                    <button onclick="navigateTo('permohonan')" class="inline-flex items-center gap-2 px-7 py-3 rounded-xl bg-diy-green text-white font-semibold hover:bg-diy-dark transition">
+                        <i data-lucide="file-plus-2" class="w-5 h-5 text-diy-gold"></i> Mulai Ajukan Permohonan
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. VIEW: FORMULIR PERMOHONAN -->
+        <section id="view-permohonan" class="spa-view hidden fade-in-view">
+            <div class="bg-diy-dark text-white py-14 border-b border-diy-gold/30">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <p class="text-xs font-bold uppercase tracking-[0.2em] text-diy-gold mb-2">Pengajuan Daring</p>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold">Formulir Permohonan Foto Koleksi Langka</h2>
+                </div>
+            </div>
+
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+                <form id="application-form" onsubmit="handleFormSubmit(event)" class="bg-white rounded-2xl shadow-elegant border border-diy-sand overflow-hidden">
+                    <!-- Header Form -->
+                    <div class="bg-diy-cream px-6 sm:px-8 py-5 border-b border-diy-sand flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                        <div>
+                            <h3 class="font-serif text-lg font-bold text-diy-green">Lengkapi Data Permohonan</h3>
+                            <p class="text-xs text-gray-600">Tanda bintang (<span class="text-red-600 font-bold">*</span>) wajib diisi dengan benar.</p>
+                        </div>
+                        <span class="text-xs font-semibold px-3 py-1 rounded-full bg-diy-green/10 text-diy-green w-fit">Tanggal: <span id="form-today-display"></span></span>
+                    </div>
+
+                    <div class="p-6 sm:p-8 space-y-10">
+                        <!-- A. Identitas Pemohon -->
+                        <div>
+                            <h4 class="font-serif text-lg font-bold text-diy-dark pb-2 mb-5 border-b-2 border-diy-gold/50 flex items-center gap-2">
+                                <span class="w-7 h-7 rounded-full bg-diy-green text-diy-gold text-xs flex items-center justify-center font-sans">A</span>
+                                Identitas Pemohon
+                            </h4>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                                <div>
+                                    <label class="block text-sm font-semibold text-gray-700 mb-1.5">Nama Lengkap <span class="text-red-600">*</span></label>
+                                    <input type="text" name="nama" required placeholder="Masukkan nama lengkap sesuai identitas" class="w-full px-4 py-2.5 rounded-xl border border-gray-300 focus:border-diy-green focus:ring-2 focus:ring-diy-green/20 outline-none text-sm transition">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-semibold text-gray-700 mb-1.5">NIK <span class="text-gray-400 font-normal text-xs">(Opsional)</span></label>
+                                    <input type="text" name="nik" maxlength="16" pattern="[0-9]{0,16}" placeholder="16 digit Nomor Induk Kependudukan" class="w-full px-4 py-2.5 rounded-xl border border-gray-300 focus:border-diy-green focus:ring-2 focus:ring-diy-green/20 outline-none text-sm transition">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-semibold text-gray-700 mb-1.5">Instansi / Lembaga <span class="text-red-600">*</span></label>
+                                    <input type="text" name="instansi" required placeholder="Contoh: Universitas Gadjah Mada" class="w-full px-4 py-2.5 rounded-xl border border-gray-300 focus:border-diy-green focus:ring-2 focus:ring-diy-green/20 outline-none text-sm transition">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-semibold text-gray-700 mb-1.5">Status Pemohon <span class="text-red-600">*</span></label>
+                                    <select name="statusPemohon" required class="w-full px-4 py-2.5 rounded-xl border border-gray-300 focus:border-diy-green focus:ring-2 focus:ring-diy-green/20 outline-none text-sm bg-white transition">
+                                        <option value="">-- Pilih Status --</option>
+                                        <option>Mahasiswa</option>
+                                        <option>Dosen</option>
+                                        <option>Peneliti</option>
+                                        <option>Pelajar</option>
+                                        <option>Umum</option>
+                                        <option>Instansi</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-semibold text-gray-700 mb-1.5">Nomor Telepon / WhatsApp <span class="text-red-600">*</span></label>
+                                    <input type="tel" name="telepon" required placeholder="Contoh: 081234567890" class="w-full px-4 py-2.5 rounded-xl border border-gray-300 focus:border-diy-green focus:ring-2 focus:ring-diy-green/20 outline-none text-sm transition">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-semibold text-gray-700 mb-1.5">Email Aktif <span class="text-red-600">*</span></label>
+                                    <input type="email" name="email" required placeholder="nama@domain.ac.id" class="w-full px-4 py-2.5 rounded-xl border border-gray-300 focus:border-diy-green focus:ring-2 focus:ring-diy-green/20 outline-none text-sm transition">
+                                </div>
+                                <div class="md:col-span-2">
+                                    <label class="block text-sm font-semibold text-gray-700 mb-1.5">Alamat Lengkap <span class="text-red-600">*</span></label>
+                                    <textarea name="alamat" rows="2" required placeholder="Jalan, RT/RW, Kalurahan, Kapanewon, Kab/Kota, Provinsi" class="w-full px-4 py-2.5 rounded-xl border border-gray-300 focus:border-diy-green focus:ring-2 focus:ring-diy-green/20 outline-none text-sm transition"></textarea>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- B. Informasi Koleksi -->
+                        <div>
+                            <h4 class="font-serif text-lg font-bold text-diy-dark pb-2 mb-5 border-b-2 border-diy-gold/50 flex items-center gap-2">
+                                <span class="w-7 h-7 rounded-full bg-diy-green text-diy-gold text-xs flex items-center justify-center font-sans">B</span>
+                                Informasi Koleksi yang Dimohon
+                            </h4>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                                <div class="md:col-span-2">
+                                    <label class="block text-sm font-semibold text-gray-700 mb-1.5">Judul Koleksi <span class="text-red-600">*</span></label>
+                                    <input type="text" name="judulKoleksi" required placeholder="Masukkan judul lengkap buku/naskah/arsip" class="w-full px-4 py-2.5 rounded-xl border border-gray-300 focus:border-diy-green focus:ring-2 focus:ring-diy-green/20 outline-none text-sm transition">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-semibold text-gray-700 mb-1.5">Pengarang / Pencipta</label>
+                                    <input type="text" name="pengarang" placeholder="Nama pengarang jika diketahui" class="w-full px-4 py-2.5 rounded-xl border border-gray-300 focus:border-diy-green focus:ring-2 focus:ring-diy-green/20 outline-none text-sm transition">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-semibold text-gray-700 mb-1.5">Tahun Terbit / Perkiraan</label>
+                                    <input type="text" name="tahunTerbit" placeholder="Contoh: 1895 atau abad ke-19" class="w-full px-4 py-2.5 rounded-xl border border-gray-300 focus:border-diy-green focus:ring-2 focus:ring-diy-green/20 outline-none text-sm transition">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-semibold text-gray-700 mb-1.5">Nomor Panggil / Kode Koleksi</label>
+                                    <input type="text" name="nomorPanggil" placeholder="Contoh: RKL-JW-042" class="w-full px-4 py-2.5 rounded-xl border border-gray-300 focus:border-diy-green focus:ring-2 focus:ring-diy-green/20 outline-none text-sm transition">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-semibold text-gray-700 mb-1.5">Jenis Koleksi <span class="text-red-600">*</span></label>
+                                    <select name="jenisKoleksi" required class="w-full px-4 py-2.5 rounded-xl border border-gray-300 focus:border-diy-green focus:ring-2 focus:ring-diy-green/20 outline-none text-sm bg-white transition">
+                                        <option value="">-- Pilih Jenis --</option>
+                                        <option>Naskah Kuno</option>
+                                        <option>Buku Langka</option>
+                                        <option>Manuskrip</option>
+                                        <option>Dokumen Sejarah</option>
+                                        <option>Majalah</option>
+                                        <option>Surat Kabar</option>
+                                        <option>Lainnya</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-semibold text-gray-700 mb-1.5">Bagian / Halaman yang Ingin Difoto <span class="text-red-600">*</span></label>
+                                    <input type="text" name="bagianHalaman" required placeholder="Contoh: Sampul, hal. 12–20, kolofon" class="w-full px-4 py-2.5 rounded-xl border border-gray-300 focus:border-diy-green focus:ring-2 focus:ring-diy-green/20 outline-none text-sm transition">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-semibold text-gray-700 mb-1.5">Jumlah Halaman / Estimasi Foto <span class="text-red-600">*</span></label>
+                                    <input type="number" name="jumlahFoto" min="1" required placeholder="Contoh: 10" class="w-full px-4 py-2.5 rounded-xl border border-gray-300 focus:border-diy-green focus:ring-2 focus:ring-diy-green/20 outline-none text-sm transition">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- C. Tujuan Permohonan -->
+                        <div>
+                            <h4 class="font-serif text-lg font-bold text-diy-dark pb-2 mb-5 border-b-2 border-diy-gold/50 flex items-center gap-2">
+                                <span class="w-7 h-7 rounded-full bg-diy-green text-diy-gold text-xs flex items-center justify-center font-sans">C</span>
+                                Tujuan Permohonan <span class="text-red-600">*</span>
+                            </h4>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" id="tujuan-options">
+                                <!-- Di-render otomatis atau langsung di sini -->
+                                <label class="flex items-center gap-3 p-3 rounded-xl border border-gray-200 hover:border-diy-gold cursor-pointer transition bg-diy-cream/40">
+                                    <input type="radio" name="tujuan" value="Penelitian akademik" required class="accent-diy-green w-4 h-4">
+                                    <span class="text-sm font-medium text-gray-700">Penelitian akademik</span>
+                                </label>
+                                <label class="flex items-center gap-3 p-3 rounded-xl border border-gray-200 hover:border-diy-gold cursor-pointer transition bg-diy-cream/40">
+                                    <input type="radio" name="tujuan" value="Penyusunan skripsi/tesis/disertasi" class="accent-diy-green w-4 h-4">
+                                    <span class="text-sm font-medium text-gray-700">Penyusunan skripsi/tesis/disertasi</span>
+                                </label>
+                                <label class="flex items-center gap-3 p-3 rounded-xl border border-gray-200 hover:border-diy-gold cursor-pointer transition bg-diy-cream/40">
+                                    <input type="radio" name="tujuan" value="Pendidikan dan pembelajaran" class="accent-diy-green w-4 h-4">
+                                    <span class="text-sm font-medium text-gray-700">Pendidikan dan pembelajaran</span>
+                                </label>
+                                <label class="flex items-center gap-3 p-3 rounded-xl border border-gray-200 hover:border-diy-gold cursor-pointer transition bg-diy-cream/40">
+                                    <input type="radio" name="tujuan" value="Dokumentasi" class="accent-diy-green w-4 h-4">
+                                    <span class="text-sm font-medium text-gray-700">Dokumentasi</span>
+                                </label>
+                                <label class="flex items-center gap-3 p-3 rounded-xl border border-gray-200 hover:border-diy-gold cursor-pointer transition bg-diy-cream/40">
+                                    <input type="radio" name="tujuan" value="Publikasi ilmiah" class="accent-diy-green w-4 h-4">
+                                    <span class="text-sm font-medium text-gray-700">Publikasi ilmiah</span>
+                                </label>
+                                <label class="flex items-center gap-3 p-3 rounded-xl border border-gray-200 hover:border-diy-gold cursor-pointer transition bg-diy-cream/40">
+                                    <input type="radio" name="tujuan" value="Kegiatan kebudayaan" class="accent-diy-green w-4 h-4">
+                                    <span class="text-sm font-medium text-gray-700">Kegiatan kebudayaan</span>
+                                </label>
+                                <label class="flex items-center gap-3 p-3 rounded-xl border border-gray-200 hover:border-diy-gold cursor-pointer transition bg-diy-cream/40 sm:col-span-2">
+                                    <input type="radio" name="tujuan" value="Keperluan lainnya" class="accent-diy-green w-4 h-4">
+                                    <span class="text-sm font-medium text-gray-700">Keperluan lainnya</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- D. Keterangan Tambahan -->
+                        <div>
+                            <h4 class="font-serif text-lg font-bold text-diy-dark pb-2 mb-5 border-b-2 border-diy-gold/50 flex items-center gap-2">
+                                <span class="w-7 h-7 rounded-full bg-diy-green text-diy-gold text-xs flex items-center justify-center font-sans">D</span>
+                                Keterangan Tambahan
+                            </h4>
+                            <div class="space-y-4">
+                                <div>
+                                    <label class="block text-sm font-semibold text-gray-700 mb-1.5">Deskripsi Kebutuhan Foto <span class="text-red-600">*</span></label>
+                                    <textarea name="deskripsiKebutuhan" rows="2" required placeholder="Jelaskan detail resolusi, sudut pengambilan, atau informasi khusus lainnya" class="w-full px-4 py-2.5 rounded-xl border border-gray-300 focus:border-diy-green focus:ring-2 focus:ring-diy-green/20 outline-none text-sm transition"></textarea>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-semibold text-gray-700 mb-1.5">Alasan Permohonan <span class="text-red-600">*</span></label>
+                                    <textarea name="alasanPermohonan" rows="2" required placeholder="Jelaskan urgensi atau latar belakang pengajuan foto koleksi ini" class="w-full px-4 py-2.5 rounded-xl border border-gray-300 focus:border-diy-green focus:ring-2 focus:ring-diy-green/20 outline-none text-sm transition"></textarea>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-semibold text-gray-700 mb-1.5">Rencana Penggunaan Hasil Foto <span class="text-red-600">*</span></label>
+                                    <textarea name="rencanaPenggunaan" rows="2" required placeholder="Contoh: Lampiran penelitian tesis, bahan kajian seminar nasional" class="w-full px-4 py-2.5 rounded-xl border border-gray-300 focus:border-diy-green focus:ring-2 focus:ring-diy-green/20 outline-none text-sm transition"></textarea>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- E. Dokumen Pendukung -->
+                        <div>
+                            <h4 class="font-serif text-lg font-bold text-diy-dark pb-2 mb-5 border-b-2 border-diy-gold/50 flex items-center gap-2">
+                                <span class="w-7 h-7 rounded-full bg-diy-green text-diy-gold text-xs flex items-center justify-center font-sans">E</span>
+                                Dokumen Pendukung
+                            </h4>
+                            <p class="text-xs text-gray-500 mb-4">Unggah berkas pendukung (PDF/JPG/PNG, maks. 2MB per file untuk kenyamanan transmisi).</p>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div class="p-4 rounded-xl border border-dashed border-diy-gold/60 bg-diy-cream/30">
+                                    <label class="block text-xs font-bold text-diy-green mb-2">1. Surat Pengantar Instansi (PDF)</label>
+                                    <input type="file" id="file-pengantar" accept=".pdf,.jpg,.jpeg,.png" onchange="handleFileSelect(this, 'suratPengantar')" class="w-full text-xs text-gray-600 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-diy-green file:text-white hover:file:bg-diy-dark cursor-pointer">
+                                    <p id="status-suratPengantar" class="text-[11px] text-gray-400 mt-1">Belum ada file dipilih</p>
+                                </div>
+                                <div class="p-4 rounded-xl border border-dashed border-diy-gold/60 bg-diy-cream/30">
+                                    <label class="block text-xs font-bold text-diy-green mb-2">2. Surat Izin Penelitian (PDF)</label>
+                                    <input type="file" id="file-izin" accept=".pdf,.jpg,.jpeg,.png" onchange="handleFileSelect(this, 'suratIzin')" class="w-full text-xs text-gray-600 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-diy-green file:text-white hover:file:bg-diy-dark cursor-pointer">
+                                    <p id="status-suratIzin" class="text-[11px] text-gray-400 mt-1">Belum ada file dipilih</p>
+                                </div>
+                                <div class="p-4 rounded-xl border border-dashed border-diy-gold/60 bg-diy-cream/30">
+                                    <label class="block text-xs font-bold text-diy-green mb-2">3. Kartu Identitas Mahasiswa/Peneliti</label>
+                                    <input type="file" id="file-identitas" accept=".pdf,.jpg,.jpeg,.png" onchange="handleFileSelect(this, 'kartuIdentitas')" class="w-full text-xs text-gray-600 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-diy-green file:text-white hover:file:bg-diy-dark cursor-pointer">
+                                    <p id="status-kartuIdentitas" class="text-[11px] text-gray-400 mt-1">Belum ada file dipilih</p>
+                                </div>
+                                <div class="p-4 rounded-xl border border-dashed border-diy-gold/60 bg-diy-cream/30">
+                                    <label class="block text-xs font-bold text-diy-green mb-2">4. Dokumen Pendukung Lainnya</label>
+                                    <input type="file" id="file-lainnya" accept=".pdf,.jpg,.jpeg,.png" onchange="handleFileSelect(this, 'dokumenLainnya')" class="w-full text-xs text-gray-600 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-diy-green file:text-white hover:file:bg-diy-dark cursor-pointer">
+                                    <p id="status-dokumenLainnya" class="text-[11px] text-gray-400 mt-1">Belum ada file dipilih</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Pernyataan Persetujuan -->
+                        <div class="p-5 rounded-xl bg-diy-cream border border-diy-gold/50">
+                            <label class="flex items-start gap-3 cursor-pointer">
+                                <input type="checkbox" id="persetujuan" required class="mt-1 w-5 h-5 accent-diy-green rounded shrink-0">
+                                <span class="text-sm text-diy-dark leading-relaxed font-medium">
+                                    Saya menyatakan bahwa informasi yang disampaikan dalam formulir ini benar dan bersedia mematuhi ketentuan layanan serta menjaga kelestarian koleksi Ruang Koleksi Langka Grhatama Pustaka.
+                                </span>
+                            </label>
+                        </div>
+
+                        <!-- Tombol Submit -->
+                        <div class="flex flex-col sm:flex-row items-center justify-end gap-4 pt-2">
+                            <button type="reset" onclick="resetFileUploads()" class="w-full sm:w-auto px-6 py-3 rounded-xl border border-gray-300 text-gray-700 font-semibold text-sm hover:bg-gray-50 transition">
+                                Reset Formulir
+                            </button>
+                            <button type="submit" id="btn-submit-form" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-xl bg-diy-green text-white font-bold text-sm hover:bg-diy-dark shadow-lg transition">
+                                <i data-lucide="send" class="w-4 h-4 text-diy-gold"></i>
+                                <span>Kirim Permohonan</span>
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <!-- 5. VIEW: CEK STATUS PERMOHONAN -->
+        <section id="view-status" class="spa-view hidden fade-in-view">
+            <div class="bg-diy-dark text-white py-14 border-b border-diy-gold/30">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <p class="text-xs font-bold uppercase tracking-[0.2em] text-diy-gold mb-2">Pelacakan Layanan</p>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold">Cek Status Permohonan</h2>
+                </div>
+            </div>
+
+            <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+                <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-elegant border border-diy-sand">
+                    <p class="text-sm text-gray-600 mb-6">Masukkan <strong>Nomor Registrasi</strong> dan <strong>Email atau Nomor WhatsApp</strong> yang Anda gunakan saat mengajukan permohonan.</p>
+                    <form onsubmit="handleStatusCheck(event)" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-bold text-gray-700 mb-1.5 uppercase tracking-wide">Nomor Registrasi</label>
+                            <input type="text" id="check-reg" required placeholder="Contoh: RKL-DIY-2026-0001" class="w-full px-4 py-2.5 rounded-xl border border-gray-300 focus:border-diy-green focus:ring-2 focus:ring-diy-green/20 outline-none text-sm uppercase">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-gray-700 mb-1.5 uppercase tracking-wide">Email atau No. WhatsApp</label>
+                            <input type="text" id="check-contact" required placeholder="email@contoh.com / 0812..." class="w-full px-4 py-2.5 rounded-xl border border-gray-300 focus:border-diy-green focus:ring-2 focus:ring-diy-green/20 outline-none text-sm">
+                        </div>
+                        <div class="sm:col-span-2 mt-2">
+                            <button type="submit" class="w-full inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-diy-green text-white font-bold text-sm hover:bg-diy-dark transition">
+                                <i data-lucide="search" class="w-4 h-4 text-diy-gold"></i> Cek Status Sekarang
+                            </button>
+                        </div>
+                    </form>
+                    <div class="mt-4 pt-4 border-t border-gray-100 text-xs text-gray-500">
+                        <span class="font-semibold text-diy-green">Tip Uji Coba Demo:</span> Gunakan <code class="bg-diy-cream px-1.5 py-0.5 rounded font-mono">RKL-DIY-2026-0001</code> &amp; <code class="bg-diy-cream px-1.5 py-0.5 rounded font-mono">budi.santoso@ugm.ac.id</code>
+                    </div>
+                </div>
+
+                <!-- Hasil Pencarian Status -->
+                <div id="status-result-container" class="hidden mt-8 fade-in-view"></div>
+            </div>
+        </section>
+
+        <!-- 6. VIEW: ADMIN (LOGIN & DASHBOARD) -->
+        <section id="view-admin" class="spa-view hidden fade-in-view">
+            <!-- Sub-view: Login Form -->
+            <div id="admin-login-box" class="max-w-md mx-auto px-4 py-16">
+                <div class="bg-white rounded-2xl p-8 shadow-elegant border border-diy-gold/40">
+                    <div class="text-center mb-6">
+                        <div class="w-14 h-14 rounded-2xl bg-diy-dark text-diy-gold flex items-center justify-center mx-auto mb-3 shadow-md">
+                            <i data-lucide="lock" class="w-7 h-7"></i>
+                        </div>
+                        <h2 class="font-serif text-2xl font-bold text-diy-dark">Login Administrator</h2>
+                        <p class="text-xs text-gray-500 mt-1">SIPETRA LANGKA — DPAD DIY</p>
+                    </div>
+                    <form onsubmit="handleAdminLogin(event)" class="space-y-4">
+                        <div>
+                            <label class="block text-xs font-bold text-gray-700 mb-1.5">Username</label>
+                            <input type="text" id="admin-username" required placeholder="admin_grhatama" class="w-full px-4 py-2.5 rounded-xl border border-gray-300 focus:border-diy-green focus:ring-2 focus:ring-diy-green/20 outline-none text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-gray-700 mb-1.5">Password</label>
+                            <input type="password" id="admin-password" required placeholder="••••••••" class="w-full px-4 py-2.5 rounded-xl border border-gray-300 focus:border-diy-green focus:ring-2 focus:ring-diy-green/20 outline-none text-sm">
+                        </div>
+                        <p id="admin-login-error" class="hidden text-xs text-red-600 font-semibold"></p>
+                        <button type="submit" class="w-full py-3 rounded-xl bg-diy-green text-white font-bold text-sm hover:bg-diy-dark transition">
+                            Masuk ke Dashboard
+                        </button>
+                    </form>
+                    <div class="mt-5 p-3 rounded-lg bg-diy-cream text-[11px] text-gray-600 border border-diy-sand">
+                        <strong>Akses Demo:</strong> Username <code class="font-mono font-bold">admin_grhatama</code> / Password <code class="font-mono font-bold">GantiPassword2026!</code>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sub-view: Dashboard Admin -->
+            <div id="admin-dashboard-box" class="hidden">
+                <div class="bg-diy-dark text-white py-10 border-b border-diy-gold/30">
+                    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <div>
+                            <p class="text-xs font-bold uppercase tracking-[0.2em] text-diy-gold mb-1">Panel Petugas Ruang Langka</p>
+                            <h2 class="font-serif text-2xl sm:text-3xl font-bold">Dashboard Manajemen Permohonan</h2>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-3">
+                            <span id="api-status-badge" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-amber-500/20 text-amber-200 border border-amber-400/40">
+                                <span class="w-2 h-2 rounded-full bg-amber-400"></span> Mode Simulasi / Demo
+                            </span>
+                            <button onclick="exportApplicationsCSV()" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-diy-gold text-diy-dark text-xs font-bold hover:bg-diy-goldlight transition">
+                                <i data-lucide="download" class="w-4 h-4"></i> Ekspor CSV/Excel
+                            </button>
+                            <button onclick="handleAdminLogout()" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-white/10 text-white text-xs font-semibold hover:bg-red-600 transition">
+                                <i data-lucide="log-out" class="w-4 h-4"></i> Keluar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
+                    <!-- Statistik Ringkasan -->
+                    <div id="admin-stats-grid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
+                        <!-- Diisi oleh JS -->
+                    </div>
+
+                    <!-- Filter & Pencarian -->
+                    <div class="bg-white rounded-2xl p-5 shadow-elegant border border-diy-sand flex flex-col md:flex-row gap-4 justify-between items-center">
+                        <div class="relative w-full md:w-96">
+                            <i data-lucide="search" class="w-4 h-4 text-gray-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                            <input type="text" id="admin-search" oninput="renderAdminTable()" placeholder="Cari No. Reg, nama, instansi, atau judul..." class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-gray-300 focus:border-diy-green outline-none text-sm">
+                        </div>
+                        <div class="flex items-center gap-3 w-full md:w-auto">
+                            <label class="text-xs font-bold text-gray-600 whitespace-nowrap">Filter Status:</label>
+                            <select id="admin-filter-status" onchange="renderAdminTable()" class="w-full md:w-52 px-3 py-2.5 rounded-xl border border-gray-300 focus:border-diy-green outline-none text-sm bg-white">
+                                <option value="">Semua Status</option>
+                                <option>Menunggu Verifikasi</option>
+                                <option>Sedang Diverifikasi</option>
+                                <option>Disetujui</option>
+                                <option>Ditolak</option>
+                                <option>Selesai</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Tabel Data Permohonan -->
+                    <div class="bg-white rounded-2xl shadow-elegant border border-diy-sand overflow-hidden">
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left border-collapse">
+                                <thead>
+                                    <tr class="bg-diy-cream text-diy-dark text-xs uppercase tracking-wider border-b border-diy-sand">
+                                        <th class="py-3.5 px-4 font-bold">No. Registrasi</th>
+                                        <th class="py-3.5 px-4 font-bold">Tanggal</th>
+                                        <th class="py-3.5 px-4 font-bold">Nama Pemohon</th>
+                                        <th class="py-3.5 px-4 font-bold">Instansi</th>
+                                        <th class="py-3.5 px-4 font-bold">Judul Koleksi</th>
+                                        <th class="py-3.5 px-4 font-bold">Tujuan</th>
+                                        <th class="py-3.5 px-4 font-bold">Status</th>
+                                        <th class="py-3.5 px-4 font-bold text-center">Aksi</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="admin-table-body" class="divide-y divide-gray-100 text-sm">
+                                    <!-- Diisi oleh JS -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ==================== FOOTER RESMI ==================== -->
+    <footer class="bg-diy-dark text-white border-t-4 border-diy-gold mt-auto no-print">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
+                <div class="md:col-span-6 space-y-4">
+                    <div class="flex items-center gap-3">
+                        <div id="footer-logo-container" class="w-11 h-13 rounded-lg border border-dashed border-diy-gold/70 bg-diy-green/50 flex flex-col items-center justify-center text-center p-1 shrink-0 overflow-hidden">
+                            <span class="text-[7px] leading-tight font-semibold text-diy-gold uppercase">Logo Pemda DIY</span>
+                        </div>
+                        <div>
+                            <h3 class="font-serif font-bold text-base text-white">Balai Layanan Perpustakaan</h3>
+                            <p class="text-xs text-diy-gold">Dinas Perpustakaan dan Arsip Daerah Daerah Istimewa Yogyakarta</p>
+                        </div>
+                    </div>
+                    <p class="text-xs text-diy-sand/80 leading-relaxed max-w-lg">
+                        Ruang Koleksi Langka Grhatama Pustaka, Jl. Raya Janti, Wonocatur, Banguntapan, Bantul, Daerah Istimewa Yogyakarta 55198.
+                    </p>
+                    <p class="text-sm font-serif italic text-diy-gold/95">
+                        “Melestarikan Warisan Pengetahuan, Membuka Akses Informasi untuk Masa Depan.”
+                    </p>
+                </div>
+
+                <div class="md:col-span-3 space-y-3">
+                    <h4 class="font-bold text-xs uppercase tracking-widest text-diy-gold">Navigasi Cepat</h4>
+                    <ul class="space-y-2 text-xs text-diy-sand/85">
+                        <li><button onclick="navigateTo('beranda')" class="hover:text-diy-gold transition">Beranda</button></li>
+                        <li><button onclick="navigateTo('informasi')" class="hover:text-diy-gold transition">Informasi Layanan</button></li>
+                        <li><button onclick="navigateTo('prosedur')" class="hover:text-diy-gold transition">Prosedur Permohonan</button></li>
+                        <li><button onclick="navigateTo('permohonan')" class="hover:text-diy-gold transition">Ajukan Permohonan</button></li>
+                        <li><button onclick="navigateTo('status')" class="hover:text-diy-gold transition">Cek Status</button></li>
+                    </ul>
+                </div>
+
+                <div class="md:col-span-3 space-y-3">
+                    <h4 class="font-bold text-xs uppercase tracking-widest text-diy-gold">Media Sosial Resmi</h4>
+                    <div class="flex items-center gap-3">
+                        <a href="#" class="w-9 h-9 rounded-lg bg-white/10 hover:bg-diy-gold hover:text-diy-dark flex items-center justify-center transition" aria-label="Instagram"><i data-lucide="instagram" class="w-4 h-4"></i></a>
+                        <a href="#" class="w-9 h-9 rounded-lg bg-white/10 hover:bg-diy-gold hover:text-diy-dark flex items-center justify-center transition" aria-label="YouTube"><i data-lucide="youtube" class="w-4 h-4"></i></a>
+                        <a href="#" class="w-9 h-9 rounded-lg bg-white/10 hover:bg-diy-gold hover:text-diy-dark flex items-center justify-center transition" aria-label="Website"><i data-lucide="globe" class="w-4 h-4"></i></a>
+                    </div>
+                    <p class="text-[11px] text-diy-sand/60 pt-2">SIPETRA LANGKA v1.0<br>Layanan Reproduksi Koleksi Langka</p>
+                </div>
+            </div>
+            <div class="mt-10 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-diy-sand/70">
+                <p>&copy; <span id="current-year">2026</span> Balai Layanan Perpustakaan DPAD DIY. Hak Cipta Dilindungi.</p>
+                <p>Daerah Istimewa Yogyakarta</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== MODAL SUKSES PENGAJUAN ==================== -->
+    <div id="modal-success" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4 no-print">
+        <div class="bg-white rounded-2xl max-w-md w-full p-7 shadow-2xl border border-diy-gold/50 text-center fade-in-view">
+            <div class="w-16 h-16 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center mx-auto mb-4">
+                <i data-lucide="check-circle-2" class="w-9 h-9"></i>
+            </div>
+            <h3 class="font-serif text-2xl font-bold text-diy-dark mb-1">Permohonan Terkirim!</h3>
+            <p class="text-sm text-gray-600 mb-5">Simpan Nomor Registrasi berikut untuk melacak status verifikasi permohonan Anda.</p>
+            <div class="bg-diy-cream rounded-xl p-4 border border-diy-gold/50 mb-6">
+                <p class="text-[11px] uppercase tracking-widest text-gray-500 font-bold">Nomor Registrasi Anda</p>
+                <p id="success-reg-number" class="font-mono text-2xl font-bold text-diy-green mt-1">RKL-DIY-2026-0003</p>
+            </div>
+            <div class="flex flex-col sm:flex-row gap-3">
+                <button onclick="printReceiptFromSuccess()" class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl border border-diy-green text-diy-green font-semibold text-sm hover:bg-diy-cream transition">
+                    <i data-lucide="printer" class="w-4 h-4"></i> Cetak Bukti
+                </button>
+                <button onclick="closeSuccessModal()" class="flex-1 px-4 py-2.5 rounded-xl bg-diy-green text-white font-semibold text-sm hover:bg-diy-dark transition">
+                    Selesai
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL DETAIL ADMIN ==================== -->
+    <div id="modal-admin-detail" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4 no-print">
+        <div class="bg-white rounded-2xl max-w-3xl w-full max-h-[90vh] flex flex-col shadow-2xl border border-diy-gold/40 fade-in-view overflow-hidden">
+            <div class="bg-diy-dark text-white px-6 py-4 flex items-center justify-between">
+                <div>
+                    <p class="text-[11px] text-diy-gold uppercase tracking-wider font-bold">Detail Permohonan</p>
+                    <h3 id="modal-detail-reg" class="font-mono text-lg font-bold"></h3>
+                </div>
+                <button onclick="closeAdminDetailModal()" class="p-1.5 rounded-lg hover:bg-white/10 text-white"><i data-lucide="x" class="w-5 h-5"></i></button>
+            </div>
+            <div id="modal-detail-content" class="p-6 overflow-y-auto space-y-6 text-sm flex-grow">
+                <!-- Diisi oleh JS -->
+            </div>
+            <div class="bg-diy-cream px-6 py-4 border-t border-diy-sand flex flex-wrap items-center justify-between gap-3">
+                <button onclick="printAdminDetail()" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-diy-green text-diy-green font-semibold text-xs hover:bg-white transition">
+                    <i data-lucide="printer" class="w-4 h-4"></i> Cetak Formulir Resmi
+                </button>
+                <button onclick="closeAdminDetailModal()" class="px-5 py-2 rounded-xl bg-gray-200 text-gray-800 font-semibold text-xs hover:bg-gray-300 transition">Tutup</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== AREA CETAK (PRINT-FRIENDLY) ==================== -->
+    <div id="print-area" class="hidden"></div>
+
+    <!-- ==================== TOAST NOTIFICATION ==================== -->
+    <div id="toast" class="hidden fixed bottom-5 right-5 z-50 bg-diy-dark text-white px-5 py-3 rounded-xl shadow-xl border border-diy-gold/50 text-sm font-medium flex items-center gap-2 no-print"></div>
+
+    <!-- ==================== JAVASCRIPT & API CONFIG ==================== -->
+    <script>
+        /**
+         * KONFIGURASI API TERPISAH
+         * Ganti GAS_WEB_APP_URL dengan URL Web App Google Apps Script Anda untuk produksi.
+         * Ganti LOGO_PEMDA_URL dengan path/URL file PNG/SVG logo resmi Pemda DIY.
+         */
+        const API_CONFIG = {
+            GAS_WEB_APP_URL: "",
+            SPREADSHEET_ID: "1wIWfjPJCTuu7NSflhSF8qX_xyPuuDcv9Ttc4dgzgPUo",
+            LOGO_PEMDA_URL: "",
+            USE_DEMO_MODE: true
+        };
+
+        // Kredensial Demo Admin (untuk mode simulasi lokal)
+        const DEMO_ADMIN = { username: "admin_grhatama", password: "GantiPassword2026!" };
+
+        // Data awal simulasi (sesuai struktur Google Sheets)
+        let applicationsStore = [
+            {
+                noRegistrasi: "RKL-DIY-2026-0001",
+                tanggalPengajuan: "2026-12-20",
+                nama: "Dr. Budi Santoso",
+                nik: "3404071205800001",
+                instansi: "Universitas Gadjah Mada",
+                statusPemohon: "Dosen",
+                telepon: "081234567890",
+                email: "budi.santoso@ugm.ac.id",
+                alamat: "Bulaksumur, Caturtunggal, Depok, Sleman, DIY",
+                judulKoleksi: "Babad Tanah Jawi (Naskah Salinan)",
+                pengarang: "Anonim",
+                tahunTerbit: "1890",
+                nomorPanggil: "RKL-JW-012",
+                jenisKoleksi: "Naskah Kuno",
+                bagianHalaman: "Halaman 1–15 dan kolofon",
+                jumlahFoto: 16,
+                tujuan: "Penelitian akademik",
+                deskripsiKebutuhan: "Foto resolusi tinggi untuk pembacaan transliterasi aksara Jawa.",
+                alasanPermohonan: "Riset filologi kebudayaan Mataram Islam.",
+                rencanaPenggunaan: "Publikasi jurnal ilmiah internasional terindeks.",
+                dokumen: { suratPengantar: "Surat_Pengantar_UGM.pdf", suratIzin: "Izin_Riset_001.pdf", kartuIdentitas: "KTP_Dosen.jpg", dokumenLainnya: "" },
+                status: "Disetujui",
+                catatanPetugas: "Permohonan disetujui. Silakan hadir pada hari kerja pukul 09.00–14.00 WIB di Lantai 2 Grhatama Pustaka.",
+                riwayat: [
+                    { tanggal: "2026-12-20 09:15", status: "Menunggu Verifikasi", catatan: "Permohonan diterima sistem." },
+                    { tanggal: "2026-12-21 10:30", status: "Sedang Diverifikasi", catatan: "Dokumen pengantar sedang diperiksa petugas." },
+                    { tanggal: "2026-12-22 14:00", status: "Disetujui", catatan: "Disetujui oleh Kepala Seksi Layanan." }
+                ]
+            },
+            {
+                noRegistrasi: "RKL-DIY-2026-0002",
+                tanggalPengajuan: "2026-12-24",
+                nama: "Siti Rahmawati",
+                nik: "3402124508020003",
+                instansi: "UIN Sunan Kalijaga",
+                statusPemohon: "Mahasiswa",
+                telepon: "085712345678",
+                email: "siti.rahma@student.uin-suka.ac.id",
+                alamat: "Banguntapan, Bantul, DIY",
+                judulKoleksi: "Kitab Fiqih Beraksara Pegon Abad ke-19",
+                pengarang: "KH. Ahmad",
+                tahunTerbit: "1875",
+                nomorPanggil: "RKL-AR-089",
+                jenisKoleksi: "Manuskrip",
+                bagianHalaman: "Sampul dan halaman 3–10",
+                jumlahFoto: 9,
+                tujuan: "Penyusunan skripsi/tesis/disertasi",
+                deskripsiKebutuhan: "Dokumentasi jelas bagian catatan pinggir (hasyiyah).",
+                alasanPermohonan: "Sumber primer penyusunan skripsi sejarah peradaban Islam.",
+                rencanaPenggunaan: "Lampiran dan analisis naskah pada skripsi.",
+                dokumen: { suratPengantar: "Pengantar_UIN.pdf", suratIzin: "", kartuIdentitas: "KTM_Siti.jpg", dokumenLainnya: "" },
+                status: "Menunggu Verifikasi",
+                catatanPetugas: "Menunggu antrean pemeriksaan oleh petugas Ruang Koleksi Langka.",
+                riwayat: [
+                    { tanggal: "2026-12-24 13:45", status: "Menunggu Verifikasi", catatan: "Permohonan diterima sistem." }
+                ]
+            }
+        ];
+
+        const PROCEDURE_STEPS = [
+            { title: "Buka Halaman Layanan", desc: "Akses portal resmi SIPETRA LANGKA Balai Layanan Perpustakaan DPAD DIY." },
+            { title: "Pelajari Informasi & Ketentuan", desc: "Pahami profil Ruang Koleksi Langka serta tata tertib pelestarian koleksi." },
+            { title: "Isi Formulir Permohonan", desc: "Lengkapi data identitas pemohon, rincian koleksi, tujuan, dan keterangan tambahan." },
+            { title: "Unggah Dokumen Pendukung", desc: "Lampirkan surat pengantar instansi, izin penelitian, dan kartu identitas yang berlaku." },
+            { title: "Dapatkan Nomor Registrasi", desc: "Kirim formulir dan simpan Nomor Registrasi unik (contoh: RKL-DIY-2026-XXXX)." },
+            { title: "Verifikasi oleh Petugas", desc: "Petugas memeriksa kelengkapan berkas dan ketersediaan fisik koleksi langka." },
+            { title: "Pantau Status Permohonan", desc: "Cek perkembangan persetujuan kapan saja melalui menu Cek Status." },
+            { title: "Pelaksanaan Layanan Foto", desc: "Terima informasi jadwal dan ketentuan pelaksanaan reproduksi foto dari petugas." }
+        ];
+
+        let uploadedFiles = { suratPengantar: null, suratIzin: null, kartuIdentitas: null, dokumenLainnya: null };
+        let isAdminLoggedIn = false;
+        let currentSuccessApp = null;
+        let currentDetailApp = null;
+
+        // ==================== UTILITAS ====================
+        function escapeHTML(str) {
+            if (!str) return "";
+            return String(str)
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#039;");
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById("toast");
+            toast.textContent = msg;
+            toast.classList.remove("hidden");
+            setTimeout(() => toast.classList.add("hidden"), 3200);
+        }
+
+        function getStatusBadgeClass(status) {
+            const map = {
+                "Menunggu Verifikasi": "bg-amber-100 text-amber-800 border-amber-300",
+                "Sedang Diverifikasi": "bg-blue-100 text-blue-800 border-blue-300",
+                "Disetujui": "bg-emerald-100 text-emerald-800 border-emerald-300",
+                "Ditolak": "bg-red-100 text-red-800 border-red-300",
+                "Selesai": "bg-diy-green text-diy-gold border-diy-gold/50"
+            };
+            return map[status] || "bg-gray-100 text-gray-800 border-gray-300";
+        }
+
+        // ==================== INISIALISASI ====================
+        window.addEventListener("DOMContentLoaded", () => {
+            document.getElementById("current-year").textContent = new Date().getFullYear();
+            document.getElementById("form-today-display").textContent = new Date().toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric" });
+
+            // Terapkan logo resmi jika LOGO_PEMDA_URL diisi
+            if (API_CONFIG.LOGO_PEMDA_URL) {
+                ["header-logo-container", "footer-logo-container"].forEach(id => {
+                    const el = document.getElementById(id);
+                    el.classList.remove("border-dashed", "border-2");
+                    el.innerHTML = `<img src="${escapeHTML(API_CONFIG.LOGO_PEMDA_URL)}" alt="Logo Pemda DIY" class="w-full h-full object-contain">`;
+                });
+            }
+
+            // Render prosedur 8 langkah
+            renderProcedureSteps();
+
+            // Status API badge
+            const badge = document.getElementById("api-status-badge");
+            if (API_CONFIG.GAS_WEB_APP_URL) {
+                badge.className = "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-emerald-500/20 text-emerald-200 border border-emerald-400/40";
+                badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-400"></span> Terhubung Google Sheets API`;
+            }
+
+            // Aktifkan Lucide Icons
+            if (window.lucide) lucide.createIcons();
+            updateActiveNav("beranda");
+        });
+
+        function renderProcedureSteps() {
+            const container = document.getElementById("procedure-steps");
+            container.innerHTML = PROCEDURE_STEPS.map((step, i) => {
+                const isLeft = i % 2 === 0;
+                return `
+                    <div class="relative flex flex-col md:flex-row items-center ${isLeft ? 'md:flex-row-reverse' : ''}">
+                        <div class="hidden md:block w-1/2"></div>
+                        <div class="z-10 w-10 h-10 rounded-full bg-diy-dark border-2 border-diy-gold text-diy-gold font-display font-bold flex items-center justify-center shrink-0 shadow-md mb-3 md:mb-0">
+                            ${i + 1}
+                        </div>
+                        <div class="w-full md:w-1/2 ${isLeft ? 'md:pr-8' : 'md:pl-8'}">
+                            <div class="bg-white rounded-2xl p-5 shadow-elegant border border-diy-sand hover:border-diy-gold transition">
+                                <h4 class="font-serif font-bold text-diy-green text-base mb-1">${step.title}</h4>
+                                <p class="text-sm text-gray-600 leading-relaxed">${step.desc}</p>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join("");
+        }
+
+        // ==================== NAVIGASI SPA ====================
+        function navigateTo(viewId) {
+            document.querySelectorAll(".spa-view").forEach(v => v.classList.add("hidden"));
+            const target = document.getElementById(`view-${viewId}`);
+            if (target) {
+                target.classList.remove("hidden");
+                window.scrollTo({ top: 0, behavior: "smooth" });
+            }
+            document.getElementById("mobile-menu").classList.add("hidden");
+            updateActiveNav(viewId);
+            if (viewId === "admin" && isAdminLoggedIn) renderAdminDashboard();
+            if (window.lucide) lucide.createIcons();
+        }
+
+        function updateActiveNav(activeId) {
+            document.querySelectorAll(".nav-btn").forEach(btn => {
+                if (btn.dataset.nav === activeId) {
+                    btn.classList.add("text-diy-gold", "bg-white/10");
+                    btn.classList.remove("text-white/90");
+                } else {
+                    btn.classList.remove("text-diy-gold", "bg-white/10");
+                    btn.classList.add("text-white/90");
+                }
+            });
+        }
+
+        function toggleMobileMenu() {
+            document.getElementById("mobile-menu").classList.toggle("hidden");
+        }
+
+        // ==================== UPLOAD FILE BASE64 ====================
+        function handleFileSelect(input, key) {
+            const statusEl = document.getElementById(`status-${key}`);
+            const file = input.files[0];
+            if (!file) {
+                uploadedFiles[key] = null;
+                statusEl.textContent = "Belum ada file dipilih";
+                return;
+            }
+            if (file.size > 2 * 1024 * 1024) {
+                statusEl.textContent = "Ukuran file melebihi 2MB!";
+                statusEl.className = "text-[11px] text-red-600 font-semibold mt-1";
+                input.value = "";
+                return;
+            }
+            const reader = new FileReader();
+            reader.onload = function (e) {
+                uploadedFiles[key] = { name: file.name, type: file.type, base64: e.target.result };
+                statusEl.textContent = `✓ ${file.name} siap diunggah`;
+                statusEl.className = "text-[11px] text-emerald-700 font-medium mt-1";
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function resetFileUploads() {
+            uploadedFiles = { suratPengantar: null, suratIzin: null, kartuIdentitas: null, dokumenLainnya: null };
+            ["suratPengantar", "suratIzin", "kartuIdentitas", "dokumenLainnya"].forEach(k => {
+                const el = document.getElementById(`status-${k}`);
+                el.textContent = "Belum ada file dipilih";
+                el.className = "text-[11px] text-gray-400 mt-1";
+            });
+        }
+
+        // ==================== API LAYER ====================
+        async function callGasApi(action, payload = {}) {
+            if (!API_CONFIG.GAS_WEB_APP_URL) return null; // Mode Demo
+            const res = await fetch(API_CONFIG.GAS_WEB_APP_URL, {
+                method: "POST",
+                headers: { "Content-Type": "text/plain;charset=utf-8" },
+                body: JSON.stringify({ action, spreadsheetId: API_CONFIG.SPREADSHEET_ID, ...payload })
+            });
+            return await res.json();
+        }
+
+        async function submitApplication(data) {
+            if (API_CONFIG.GAS_WEB_APP_URL) {
+                return await callGasApi("submitApplication", { data });
+            }
+            // Mode Simulasi Lokal
+            const nextNum = String(applicationsStore.length + 1).padStart(4, "0");
+            const regNo = `RKL-DIY-2026-${nextNum}`;
+            const nowStr = new Date().toISOString().slice(0, 10);
+            const newApp = {
+                ...data,
+                noRegistrasi: regNo,
+                tanggalPengajuan: nowStr,
+                status: "Menunggu Verifikasi",
+                catatanPetugas: "Permohonan baru diterima dan menunggu verifikasi petugas.",
+                riwayat: [{ tanggal: new Date().toLocaleString("id-ID"), status: "Menunggu Verifikasi", catatan: "Permohonan diterima sistem." }]
+            };
+            applicationsStore.unshift(newApp);
+            return { success: true, data: newApp };
+        }
+
+        async function getApplicationStatus(regNo, contact) {
+            if (API_CONFIG.GAS_WEB_APP_URL) {
+                return await callGasApi("getApplicationStatus", { noRegistrasi: regNo, contact });
+            }
+            const cleanReg = regNo.trim().toUpperCase();
+            const cleanContact = contact.trim().toLowerCase();
+            const found = applicationsStore.find(a =>
+                a.noRegistrasi.toUpperCase() === cleanReg &&
+                (a.email.toLowerCase() === cleanContact || a.telepon.replace(/\D/g, "") === cleanContact.replace(/\D/g, ""))
+            );
+            return found ? { success: true, data: found } : { success: false, message: "Data tidak ditemukan. Periksa kembali Nomor Registrasi dan Email/WhatsApp." };
+        }
+
+        async function updateApplicationStatus(regNo, newStatus, catatan) {
+            if (API_CONFIG.GAS_WEB_APP_URL) {
+                return await callGasApi("updateApplicationStatus", { noRegistrasi: regNo, status: newStatus, catatanPetugas: catatan });
+            }
+            const idx = applicationsStore.findIndex(a => a.noRegistrasi === regNo);
+            if (idx === -1) return { success: false };
+            applicationsStore[idx].status = newStatus;
+            applicationsStore[idx].catatanPetugas = catatan;
+            applicationsStore[idx].riwayat.push({
+                tanggal: new Date().toLocaleString("id-ID"),
+                status: newStatus,
+                catatan: catatan || `Status diubah menjadi ${newStatus}.`
+            });
+            return { success: true, data: applicationsStore[idx] };
+        }
+
+        // ==================== HANDLER FORMULIR ====================
+        async function handleFormSubmit(e) {
+            e.preventDefault();
+            const btn = document.getElementById("btn-submit-form");
+            btn.disabled = true;
+            btn.innerHTML = `<span class="animate-spin inline-block w-4 h-4 border-2 border-white border-t-transparent rounded-full"></span> Mengirim...`;
+
+            try {
+                const fd = new FormData(e.target);
+                const payload = {
+                    nama: escapeHTML(fd.get("nama")),
+                    nik: escapeHTML(fd.get("nik")),
+                    instansi: escapeHTML(fd.get("instansi")),
+                    statusPemohon: escapeHTML(fd.get("statusPemohon")),
+                    telepon: escapeHTML(fd.get("telepon")),
+                    email: escapeHTML(fd.get("email")),
+                    alamat: escapeHTML(fd.get("alamat")),
+                    judulKoleksi: escapeHTML(fd.get("judulKoleksi")),
+                    pengarang: escapeHTML(fd.get("pengarang")),
+                    tahunTerbit: escapeHTML(fd.get("tahunTerbit")),
+                    nomorPanggil: escapeHTML(fd.get("nomorPanggil")),
+                    jenisKoleksi: escapeHTML(fd.get("jenisKoleksi")),
+                    bagianHalaman: escapeHTML(fd.get("bagianHalaman")),
+                    jumlahFoto: Number(fd.get("jumlahFoto")),
+                    tujuan: escapeHTML(fd.get("tujuan")),
+                    deskripsiKebutuhan: escapeHTML(fd.get("deskripsiKebutuhan")),
+                    alasanPermohonan: escapeHTML(fd.get("alasanPermohonan")),
+                    rencanaPenggunaan: escapeHTML(fd.get("rencanaPenggunaan")),
+                    dokumen: {
+                        suratPengantar: uploadedFiles.suratPengantar ? uploadedFiles.suratPengantar.name : "",
+                        suratIzin: uploadedFiles.suratIzin ? uploadedFiles.suratIzin.name : "",
+                        kartuIdentitas: uploadedFiles.kartuIdentitas ? uploadedFiles.kartuIdentitas.name : "",
+                        dokumenLainnya: uploadedFiles.dokumenLainnya ? uploadedFiles.dokumenLainnya.name : ""
+                    },
+                    dokumenBase64: uploadedFiles
+                };
+
+                const res = await submitApplication(payload);
+                if (res.success) {
+                    currentSuccessApp = res.data;
+                    document.getElementById("success-reg-number").textContent = res.data.noRegistrasi;
+                    document.getElementById("modal-success").classList.remove("hidden");
+                    e.target.reset();
+                    resetFileUploads();
+                } else {
+                    showToast("Gagal mengirim permohonan. Silakan coba lagi.");
+                }
+            } catch (err) {
+                console.error(err);
+                showToast("Terjadi kesalahan koneksi.");
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = `<i data-lucide="send" class="w-4 h-4 text-diy-gold"></i> <span>Kirim Permohonan</span>`;
+                if (window.lucide) lucide.createIcons();
+            }
+        }
+
+        function closeSuccessModal() {
+            document.getElementById("modal-success").classList.add("hidden");
+        }
+
+        // ==================== HANDLER CEK STATUS ====================
+        async function handleStatusCheck(e) {
+            e.preventDefault();
+            const reg = document.getElementById("check-reg").value;
+            const contact = document.getElementById("check-contact").value;
+            const container = document.getElementById("status-result-container");
+            const res = await getApplicationStatus(reg, contact);
+
+            if (!res.success) {
+                container.innerHTML = `
+                    <div class="bg-red-50 border border-red-200 text-red-800 rounded-2xl p-6 text-center">
+                        <p class="font-bold mb-1">Data Tidak Ditemukan</p>
+                        <p class="text-sm">${escapeHTML(res.message)}</p>
+                    </div>`;
+            } else {
+                const d = res.data;
+                container.innerHTML = `
+                    <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-elegant border border-diy-gold/50">
+                        <div class="flex flex-wrap items-center justify-between gap-3 pb-4 mb-5 border-b border-diy-sand">
+                            <div>
+                                <p class="text-[11px] uppercase tracking-widest text-gray-500 font-bold">Nomor Permohonan</p>
+                                <h3 class="font-mono text-xl font-bold text-diy-green">${escapeHTML(d.noRegistrasi)}</h3>
+                            </div>
+                            <span class="px-4 py-1.5 rounded-full text-xs font-bold border ${getStatusBadgeClass(d.status)}">${escapeHTML(d.status)}</span>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
+                            <div><span class="text-gray-500 text-xs block">Nama Pemohon</span><span class="font-semibold text-gray-800">${escapeHTML(d.nama)}</span></div>
+                            <div><span class="text-gray-500 text-xs block">Tanggal Pengajuan</span><span class="font-semibold text-gray-800">${escapeHTML(d.tanggalPengajuan)}</span></div>
+                            <div class="sm:col-span-2"><span class="text-gray-500 text-xs block">Judul Koleksi</span><span class="font-semibold text-gray-800">${escapeHTML(d.judulKoleksi)}</span></div>
+                            <div class="sm:col-span-2 bg-diy-cream p-4 rounded-xl border border-diy-sand">
+                                <span class="text-diy-green font-bold text-xs uppercase tracking-wide block mb-1">Catatan Petugas</span>
+                                <p class="text-gray-700">${escapeHTML(d.catatanPetugas || "Belum ada catatan petugas.")}</p>
+                            </div>
+                        </div>
+                    </div>`;
+            }
+            container.classList.remove("hidden");
+        }
+
+        // ==================== ADMIN LOGIN & DASHBOARD ====================
+        function handleAdminLogin(e) {
+            e.preventDefault();
+            const u = document.getElementById("admin-username").value.trim();
+            const p = document.getElementById("admin-password").value;
+            const errEl = document.getElementById("admin-login-error");
+
+            if (u === DEMO_ADMIN.username && p === DEMO_ADMIN.password) {
+                isAdminLoggedIn = true;
+                errEl.classList.add("hidden");
+                document.getElementById("admin-login-box").classList.add("hidden");
+                document.getElementById("admin-dashboard-box").classList.remove("hidden");
+                document.getElementById("header-admin-label").textContent = "Dashboard Admin";
+                renderAdminDashboard();
+                showToast("Berhasil masuk sebagai Administrator.");
+            } else {
+                errEl.textContent = "Username atau password tidak sesuai.";
+                errEl.classList.remove("hidden");
+            }
+        }
+
+        function handleAdminLogout() {
+            isAdminLoggedIn = false;
+            document.getElementById("admin-login-box").classList.remove("hidden");
+            document.getElementById("admin-dashboard-box").classList.add("hidden");
+            document.getElementById("header-admin-label").textContent = "Login Admin";
+            showToast("Anda telah keluar dari panel admin.");
+        }
+
+        function renderAdminDashboard() {
+            const total = applicationsStore.length;
+            const counts = {
+                "Menunggu Verifikasi": 0,
+                "Sedang Diverifikasi": 0,
+                "Disetujui": 0,
+                "Ditolak": 0,
+                "Selesai": 0
+            };
+            applicationsStore.forEach(a => { if (counts[a.status] !== undefined) counts[a.status]++; });
+
+            const stats = [
+                { label: "Total", value: total, color: "border-diy-dark text-diy-dark" },
+                { label: "Menunggu", value: counts["Menunggu Verifikasi"], color: "border-amber-500 text-amber-700" },
+                { label: "Verifikasi", value: counts["Sedang Diverifikasi"], color: "border-blue-500 text-blue-700" },
+                { label: "Disetujui", value: counts["Disetujui"], color: "border-emerald-500 text-emerald-700" },
+                { label: "Ditolak", value: counts["Ditolak"], color: "border-red-500 text-red-700" },
+                { label: "Selesai", value: counts["Selesai"], color: "border-diy-gold text-diy-green" }
+            ];
+            document.getElementById("admin-stats-grid").innerHTML = stats.map(s => `
+                <div class="bg-white rounded-xl p-4 shadow-elegant border-l-4 ${s.color}">
+                    <p class="text-xs font-semibold text-gray-500 uppercase tracking-wide">${s.label}</p>
+                    <p class="text-2xl font-serif font-bold mt-1">${s.value}</p>
+                </div>
+            `).join("");
+
+            renderAdminTable();
+        }
+
+        function renderAdminTable() {
+            const q = document.getElementById("admin-search").value.toLowerCase();
+            const fStatus = document.getElementById("admin-filter-status").value;
+            const filtered = applicationsStore.filter(a => {
+                const matchText = [a.noRegistrasi, a.nama, a.instansi, a.judulKoleksi, a.tujuan].some(v => String(v).toLowerCase().includes(q));
+                const matchStatus = !fStatus || a.status === fStatus;
+                return matchText && matchStatus;
+            });
+
+            const tbody = document.getElementById("admin-table-body");
+            if (!filtered.length) {
+                tbody.innerHTML = `<tr><td colspan="8" class="py-10 text-center text-gray-500">Tidak ada data permohonan yang sesuai.</td></tr>`;
+                return;
+            }
+            tbody.innerHTML = filtered.map(a => `
+                <tr class="hover:bg-diy-cream/50 transition">
+                    <td class="py-3.5 px-4 font-mono text-xs font-bold text-diy-green whitespace-nowrap">${escapeHTML(a.noRegistrasi)}</td>
+                    <td class="py-3.5 px-4 text-xs whitespace-nowrap">${escapeHTML(a.tanggalPengajuan)}</td>
+                    <td class="py-3.5 px-4 font-semibold text-gray-800">${escapeHTML(a.nama)}</td>
+                    <td class="py-3.5 px-4 text-xs text-gray-600">${escapeHTML(a.instansi)}</td>
+                    <td class="py-3.5 px-4 text-xs text-gray-800 max-w-xs truncate">${escapeHTML(a.judulKoleksi)}</td>
+                    <td class="py-3.5 px-4 text-xs text-gray-600">${escapeHTML(a.tujuan)}</td>
+                    <td class="py-3.5 px-4 whitespace-nowrap"><span class="px-2.5 py-1 rounded-full text-[11px] font-bold border ${getStatusBadgeClass(a.status)}">${escapeHTML(a.status)}</span></td>
+                    <td class="py-3.5 px-4 text-center whitespace-nowrap">
+                        <button onclick="openAdminDetail('${escapeHTML(a.noRegistrasi)}')" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-diy-green text-white text-xs font-semibold hover:bg-diy-dark transition">
+                            Detail
+                        </button>
+                    </td>
+                </tr>
+            `).join("");
+        }
+
+        function openAdminDetail(regNo) {
+            const app = applicationsStore.find(a => a.noRegistrasi === regNo);
+            if (!app) return;
+            currentDetailApp = app;
+            document.getElementById("modal-detail-reg").textContent = app.noRegistrasi;
+
+            const docsList = Object.entries(app.dokumen || {})
+                .filter(([, v]) => v)
+                .map(([k, v]) => `<span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-diy-cream border border-diy-sand text-xs font-medium text-diy-dark"><i data-lucide="file-text" class="w-3.5 h-3.5 text-diy-gold"></i> ${escapeHTML(v)}</span>`)
+                .join("") || `<span class="text-xs text-gray-400">Tidak ada lampiran dokumen.</span>`;
+
+            const riwayatHtml = (app.riwayat || []).map(r => `
+                <div class="flex gap-3 text-xs border-l-2 border-diy-gold pl-3 py-1">
+                    <div>
+                        <p class="font-bold text-diy-green">${escapeHTML(r.status)} <span class="font-normal text-gray-400">• ${escapeHTML(r.tanggal)}</span></p>
+                        <p class="text-gray-600">${escapeHTML(r.catatan)}</p>
+                    </div>
+                </div>
+            `).join("");
+
+            document.getElementById("modal-detail-content").innerHTML = `
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 bg-diy-cream/50 p-4 rounded-xl border border-diy-sand">
+                    <div><p class="text-xs text-gray-500">Nama Pemohon</p><p class="font-bold">${escapeHTML(app.nama)} (${escapeHTML(app.statusPemohon)})</p></div>
+                    <div><p class="text-xs text-gray-500">Instansi</p><p class="font-semibold">${escapeHTML(app.instansi)}</p></div>
+                    <div><p class="text-xs text-gray-500">Kontak</p><p>${escapeHTML(app.email)} | ${escapeHTML(app.telepon)}</p></div>
+                    <div><p class="text-xs text-gray-500">NIK</p><p>${escapeHTML(app.nik || "-")}</p></div>
+                    <div class="md:col-span-2"><p class="text-xs text-gray-500">Alamat</p><p>${escapeHTML(app.alamat)}</p></div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div><p class="text-xs text-gray-500">Judul Koleksi</p><p class="font-bold text-diy-dark">${escapeHTML(app.judulKoleksi)}</p></div>
+                    <div><p class="text-xs text-gray-500">Jenis / Kode / Tahun</p><p>${escapeHTML(app.jenisKoleksi)} • ${escapeHTML(app.nomorPanggil || "-")} • ${escapeHTML(app.tahunTerbit || "-")}</p></div>
+                    <div><p class="text-xs text-gray-500">Bagian / Halaman</p><p>${escapeHTML(app.bagianHalaman)} (${app.jumlahFoto} foto)</p></div>
+                    <div><p class="text-xs text-gray-500">Tujuan</p><p class="font-semibold">${escapeHTML(app.tujuan)}</p></div>
+                    <div class="md:col-span-2"><p class="text-xs text-gray-500">Deskripsi &amp; Alasan</p><p>${escapeHTML(app.deskripsiKebutuhan)} — <em>${escapeHTML(app.alasanPermohonan)}</em></p></div>
+                </div>
+
+                <div>
+                    <p class="text-xs font-bold text-diy-green uppercase tracking-wide mb-2">Dokumen Pendukung</p>
+                    <div class="flex flex-wrap gap-2">${docsList}</div>
+                </div>
+
+                <div class="border-t border-gray-200 pt-4">
+                    <p class="text-xs font-bold text-diy-green uppercase tracking-wide mb-3">Perbarui Status &amp; Catatan Petugas</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                        <select id="edit-status-select" class="px-3 py-2 rounded-xl border border-gray-300 text-sm bg-white">
+                            ${["Menunggu Verifikasi", "Sedang Diverifikasi", "Disetujui", "Ditolak", "Selesai"].map(s => `<option ${app.status === s ? "selected" : ""}>${s}</option>`).join("")}
+                        </select>
+                        <input type="text" id="edit-catatan-input" value="${escapeHTML(app.catatanPetugas || "")}" placeholder="Catatan petugas..." class="sm:col-span-2 px-3 py-2 rounded-xl border border-gray-300 text-sm">
+                    </div>
+                    <button onclick="saveAdminStatusUpdate()" class="mt-3 px-5 py-2 rounded-xl bg-diy-green text-white text-xs font-bold hover:bg-diy-dark transition">Simpan Perubahan Status</button>
+                </div>
+
+                <div class="border-t border-gray-200 pt-4">
+                    <p class="text-xs font-bold text-diy-green uppercase tracking-wide mb-2">Riwayat Perubahan Status</p>
+                    <div class="space-y-2">${riwayatHtml}</div>
+                </div>
+            `;
+            document.getElementById("modal-admin-detail").classList.remove("hidden");
+            if (window.lucide) lucide.createIcons();
+        }
+
+        async function saveAdminStatusUpdate() {
+            if (!currentDetailApp) return;
+            const newStatus = document.getElementById("edit-status-select").value;
+            const newCatatan = document.getElementById("edit-catatan-input").value.trim();
+            const res = await updateApplicationStatus(currentDetailApp.noRegistrasi, newStatus, newCatatan);
+            if (res.success) {
+                showToast("Status permohonan berhasil diperbarui.");
+                renderAdminDashboard();
+                openAdminDetail(currentDetailApp.noRegistrasi);
+            }
+        }
+
+        function closeAdminDetailModal() {
+            document.getElementById("modal-admin-detail").classList.add("hidden");
+        }
+
+        // ==================== EKSPOR CSV / EXCEL ====================
+        function exportApplicationsCSV() {
+            const headers = ["No Registrasi", "Tanggal", "Nama Pemohon", "NIK", "Instansi", "Status Pemohon", "Telepon", "Email", "Judul Koleksi", "Jenis", "Jumlah Foto", "Tujuan", "Status", "Catatan Petugas"];
+            const rows = applicationsStore.map(a => [
+                a.noRegistrasi, a.tanggalPengajuan, a.nama, a.nik, a.instansi, a.statusPemohon,
+                a.telepon, a.email, a.judulKoleksi, a.jenisKoleksi, a.jumlahFoto, a.tujuan, a.status, a.catatanPetugas
+            ].map(val => `"${String(val || "").replace(/"/g, '""')}"`).join(","));
+
+            const csvContent = "\uFEFF" + [headers.join(","), ...rows].join("\n");
+            const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = `SIPETRA-LANGKA-Data-Permohonan-${new Date().toISOString().slice(0, 10)}.csv`;
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast("Data berhasil diekspor ke CSV/Excel.");
+        }
+
+        // ==================== CETAK BUKTI / FORMULIR RESMI ====================
+        function generatePrintHTML(app) {
+            return `
+                <div style="font-family: 'Times New Roman', serif; max-width: 780px; margin: 0 auto; color: #111;">
+                    <div style="border-bottom: 3px double #1B4332; padding-bottom: 12px; margin-bottom: 20px; text-align: center;">
+                        <p style="margin:0; font-size:12px; text-transform:uppercase; letter-spacing:1px;">Pemerintah Daerah Daerah Istimewa Yogyakarta</p>
+                        <h2 style="margin:4px 0; font-size:18px; color:#1B4332;">BALAI LAYANAN PERPUSTAKAAN — DPAD DIY</h2>
+                        <p style="margin:0; font-size:11px;">Ruang Koleksi Langka Grhatama Pustaka • Jl. Raya Janti, Wonocatur, Banguntapan, Bantul, DIY 55198</p>
+                    </div>
+                    <h3 style="text-align:center; text-decoration:underline; margin-bottom:20px; font-size:15px;">BUKTI PERMOHONAN FOTO KOLEKSI LANGKA (SIPETRA LANGKA)</h3>
+                    <table style="width:100%; border-collapse:collapse; font-size:13px; margin-bottom:20px;">
+                        <tr><td style="padding:6px; width:35%; font-weight:bold;">Nomor Registrasi</td><td style="padding:6px;">: ${escapeHTML(app.noRegistrasi)}</td></tr>
+                        <tr><td style="padding:6px; font-weight:bold;">Tanggal Pengajuan</td><td style="padding:6px;">: ${escapeHTML(app.tanggalPengajuan)}</td></tr>
+                        <tr><td style="padding:6px; font-weight:bold;">Status Terkini</td><td style="padding:6px;">: <strong>${escapeHTML(app.status)}</strong></td></tr>
+                        <tr><td style="padding:6px; font-weight:bold;">Nama Pemohon</td><td style="padding:6px;">: ${escapeHTML(app.nama)} (${escapeHTML(app.statusPemohon)})</td></tr>
+                        <tr><td style="padding:6px; font-weight:bold;">Instansi / Lembaga</td><td style="padding:6px;">: ${escapeHTML(app.instansi)}</td></tr>
+                        <tr><td style="padding:6px; font-weight:bold;">Email / WhatsApp</td><td style="padding:6px;">: ${escapeHTML(app.email)} / ${escapeHTML(app.telepon)}</td></tr>
+                        <tr><td style="padding:6px; font-weight:bold;">Judul Koleksi</td><td style="padding:6px;">: ${escapeHTML(app.judulKoleksi)}</td></tr>
+                        <tr><td style="padding:6px; font-weight:bold;">Jenis / Bagian Halaman</td><td style="padding:6px;">: ${escapeHTML(app.jenisKoleksi)} (${escapeHTML(app.bagianHalaman)})</td></tr>
+                        <tr><td style="padding:6px; font-weight:bold;">Tujuan Permohonan</td><td style="padding:6px;">: ${escapeHTML(app.tujuan)}</td></tr>
+                        <tr><td style="padding:6px; font-weight:bold;">Catatan Petugas</td><td style="padding:6px;">: ${escapeHTML(app.catatanPetugas || "-")}</td></tr>
+                    </table>
+                    <div style="margin-top:40px; display:flex; justify-content:space-between; font-size:12px;">
+                        <div style="text-align:center; width:40%;"><p>Pemohon,</p><br><br><br><p><strong>${escapeHTML(app.nama)}</strong></p></div>
+                        <div style="text-align:center; width:40%;"><p>Petugas Ruang Koleksi Langka,</p><br><br><br><p>( _______________________ )</p></div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function printReceiptFromSuccess() {
+            if (!currentSuccessApp) return;
+            document.getElementById("print-area").innerHTML = generatePrintHTML(currentSuccessApp);
+            document.getElementById("print-area").classList.remove("hidden");
+            window.print();
+            document.getElementById("print-area").classList.add("hidden");
+        }
+
+        function printAdminDetail() {
+            if (!currentDetailApp) return;
+            document.getElementById("print-area").innerHTML = generatePrintHTML(currentDetailApp);
+            document.getElementById("print-area").classList.remove("hidden");
+            window.print();
+            document.getElementById("print-area").classList.add("hidden");
+        }
+    </script>
+</body>
+</html>

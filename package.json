@@ -1,0 +1,8 @@
+{
+  "name": "sipetra-langka",
+  "version": "1.0.0",
+  "description": "Sistem Permohonan Foto Koleksi Ruang Langka - Balai Layanan Perpustakaan DPAD DIY",
+  "scripts": {
+    "serve": "npx serve public"
+  }
+}
